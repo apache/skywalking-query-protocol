@@ -22,20 +22,13 @@
 
 # Service is a logic concept, representing a collection of runnable context.
 type Service {
-    # Service ID = BASE64(name) + '.1' which keeps the most compatibility to 8.x data formats.
-    # All metrics of the service would refer to this ID.
-    # The layer ID would not be included in the service ID, as a service could have multidimensional monitoring, such as ALS + DP for the same service
-    # ----- Storage -----
-    # Row ID in service_traffic entity includes layer ID.
-    # Service ID = BASE64(name) + '.' + Layer ID
-    # -------------------
+    # Opaque service identity shared across layers. Use the returned ID rather than deriving or decoding it.
     id: ID!
-    # The unqiue name gloablly. 
-    # Typically, name could be formated as `group::name` which would be recognized as a group and a short name.
+    # Display name. Different service identities may report the same name.
     name: String!
     # The custom/logic group of the service
     group: String!
-    # The unique name in the group. Mostly for visualization.
+    # Short display name for visualization.
     shortName: String!
     # Layer represents an abstract framework in the computer science, such as operation system(VM layer), Kubernetes(k8s layer),
     # Service Mesh(typical Istio+Envoy layer).
@@ -89,6 +82,11 @@ type Process {
     name: String!
     serviceId: ID!
     serviceName: String!
+    # Kubernetes scope, reported independently of the display name.
+    clusterName: String
+    namespace: String
+    # Scope of the remote Kubernetes object represented by a virtual process; not the owner's namespace.
+    remoteNamespace: String
     instanceId: ID!
     instanceName: String!
     # Which agent report this process.
@@ -146,8 +144,10 @@ extend type Query {
     listServices(layer: String): [Service!]!
     # Find service according to given ID. Return null if not existing.
     getService(serviceId: String!): Service
-    # Search and find service according to given name. Return null if not existing.
+    # Look up an unscoped normal service by name. Return null if not existing.
     findService(serviceName: String!): Service
+    # Look up the exact service using its name and producer identity attributes.
+    findServiceByIdentity(service: ServiceCondition!): Service
     
     # Read service instance list.
     listInstances(duration: Duration!, serviceId: ID!): [ServiceInstance!]!

@@ -34,12 +34,18 @@ type Source {
     service: String
     serviceInstance: String
     endpoint: String
+    serviceId: ID
+    serviceInstanceId: ID
+    endpointId: ID
 }
 
 input SourceInput {
     service: String
     serviceInstance: String
     endpoint: String
+    serviceId: ID
+    serviceInstanceId: ID
+    endpointId: ID
 }
 
 enum EventType {

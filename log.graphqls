@@ -32,6 +32,8 @@ type Log {
     endpointName: String
     endpointId: ID
     traceId: String
+    # Typed resource metadata from native log reports, absent when not supplied.
+    resourceJson: String
     timestamp: Long!
     contentType: ContentType!
     content: String

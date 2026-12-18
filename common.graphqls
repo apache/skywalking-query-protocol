@@ -150,33 +150,39 @@ type DebuggingTrace {
     spans: [DebuggingSpan!]!
 }
 
-# The condition used for instead of serviceId in query.
-# If you have service name, you don't need to provide serviceId.
+input ServiceIdentityAttribute {
+    key: String!
+    value: String!
+}
+
+# An exact alternative to a stored service ID.
 input ServiceCondition {
     serviceName: String!
     # If the service is virtual then required, such the `layer` is `UNDEFINED/VIRTUAL_DATABASE/VIRTUAL_MQ/VIRTUAL_GATEWAY`.
     # Otherwise, it is not required.
     layer: String
+    # Full set of producer identity attributes, not display metadata or a partial match.
+    identityAttributes: [ServiceIdentityAttribute!]
 }
 
-# The condition used for instead of serviceInstanceId in query.
-# If you have service name and instance name, you don't need to provide serviceInstanceId.
+# An exact alternative to a stored service instance ID.
 input InstanceCondition {
     serviceName: String!
     instanceName: String!
     # If the service is virtual then required, such the `layer` is `UNDEFINED/VIRTUAL_DATABASE/VIRTUAL_MQ/VIRTUAL_GATEWAY`.
     # Otherwise, it is not required.
     layer: String
+    identityAttributes: [ServiceIdentityAttribute!]
 }
 
-# The condition used for instead of endpointId in query.
-# If you have service name and endpoint name, you don't need to provide endpointId.
+# An exact alternative to a stored endpoint ID.
 input EndpointCondition {
     serviceName: String!
     endpointName: String!
     # If the service is virtual then required, such the `layer` is `UNDEFINED/VIRTUAL_DATABASE/VIRTUAL_MQ/VIRTUAL_GATEWAY`.
     # Otherwise, it is not required.
     layer: String
+    identityAttributes: [ServiceIdentityAttribute!]
 }
 
 extend type Query {

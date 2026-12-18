@@ -48,6 +48,8 @@ type Node {
     id: ID!
     # The literal name of the #id.
     name: String!
+    # The display group of this service, independent of its name.
+    group: String
     # The type name may be
     # 1. The service provider/middleware tech, such as: Tomcat, SpringMVC
     # 2. Conjectural Service, e.g. MySQL, Redis, Kafka
